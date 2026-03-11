@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">VKApplication</string>
+    <string name="app_details_error">Произошла непредвиденная ошибка</string>
+    <string name="app_details_error_refresh">Перезагрузить</string>
+    <string name="app_description_read_more">Читать далее</string>
+    <string name="app_description">О приложении</string>
+    <string name="app_install">Установить</string>
+    <string name="app_open">Открыть</string>
+    <string name="app_info_version">Версия</string>
+    <string name="app_news_title">Что нового</string>
+    <string name="function_developing">Функция в разработке</string>
+    <string name="back">Назад</string>
 </resources>
