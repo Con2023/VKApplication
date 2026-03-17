@@ -39,6 +39,7 @@ fun ListCardsAppContent(
     content: ListAppsState.Content,
     onMenuClick: () -> Unit,
     onAppClick: (String) -> Unit,
+    onLogoClick: () -> Unit
 ) {
     val appCards = content.appCards
 
@@ -54,6 +55,7 @@ fun ListCardsAppContent(
         ) {
             Toolbar(
                 onMenuClick = onMenuClick,
+                onLogoClick = onLogoClick,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp)
             )
 
@@ -99,7 +101,8 @@ fun ListCardsAppFormContentPreview(){
         ListCardsAppContent(
             content = ListAppsState.Content(mockCards),
             onMenuClick = {},
-            onAppClick = {}
+            onAppClick = {},
+            onLogoClick = {}
         )
     }
 }

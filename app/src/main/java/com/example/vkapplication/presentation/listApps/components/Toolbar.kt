@@ -1,6 +1,7 @@
 package com.example.vkapplication.presentation.listApps.components
 
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -30,6 +31,7 @@ import com.example.vkapplication.ui.theme.VKApplicationTheme
 @Composable
 fun Toolbar(
     onMenuClick: () -> Unit,
+    onLogoClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -41,7 +43,8 @@ fun Toolbar(
     ) {
 
         Row(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Image(
@@ -59,6 +62,12 @@ fun Toolbar(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.align(Alignment.Bottom)
+                    .clickable {
+
+                        onLogoClick(
+                        )
+                        Log.e("ListApps", "Logo clicked")
+                    }
             )
         }
 
@@ -88,7 +97,8 @@ fun Toolbar(
 fun ToolbarPreview(){
     VKApplicationTheme() {
         Toolbar(
-            onMenuClick = {}
+            onMenuClick = {},
+            onLogoClick = {}
         )
     }
 }

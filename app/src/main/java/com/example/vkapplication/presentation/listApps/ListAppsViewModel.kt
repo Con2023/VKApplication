@@ -50,4 +50,10 @@ class ListAppsViewModel(
             _events.send(Event.UnderDevelopment)
         }
     }
+
+    fun onLogoClick() {
+        viewModelScope.launch {
+            _events.send(Event.LogoClick)
+        }
+    }
 }

@@ -49,6 +49,11 @@ fun ListAppsScreen(
                         snackbarHostState.showSnackbar("Функция в разработке")
                     }
                 }
+                is Event.LogoClick -> {
+                    scope.launch {
+                        snackbarHostState.showSnackbar("Клик по лого")
+                    }
+                }
                 is Event.ShowError -> {
                     scope.launch {
                         snackbarHostState.showSnackbar(event.message)
@@ -84,6 +89,7 @@ fun ListAppsScreen(
                 ListCardsAppContent(
                     content = contentState,
                     onMenuClick = { viewModel.onMenuClick() },
+                    onLogoClick = { viewModel.onLogoClick() },
                     onAppClick = { appId -> viewModel.onAppClick(appId) }
                 )
             }
@@ -116,7 +122,8 @@ fun ListAppsScreenPreview() {
         ListCardsAppContent(
             content = ListAppsState.Content(mockCards),
             onMenuClick = {},
-            onAppClick = {}
+            onAppClick = {},
+            onLogoClick = {}
         )
     }
 }
