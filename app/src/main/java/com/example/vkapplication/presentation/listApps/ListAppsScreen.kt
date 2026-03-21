@@ -56,7 +56,7 @@ fun ListAppsScreen(
                 }
                 is Event.ShowError -> {
                     scope.launch {
-                        snackbarHostState.showSnackbar(event.message)
+                        event.message?.let { snackbarHostState.showSnackbar(it) }
                     }
                 }
 

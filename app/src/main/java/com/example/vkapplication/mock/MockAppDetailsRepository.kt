@@ -5,9 +5,9 @@ import com.example.vkapplication.domain.CardApp
 import com.example.vkapplication.domain.Category
 import com.example.vkapplication.domain.InfoApp
 import com.example.vkapplication.domain.WhatNewItem
-import com.example.vkapplication.repository.AppRepository
+import com.example.vkapplication.domain.repository.AppRepository
 
-class MockAppDetailsRepository : AppRepository {
+class MockAppDetailsRepository {
 
     val mockApps = mapOf(
         "fa2e31b8-1234-4cf7-9914-108a170a1b01" to CardApp(
@@ -33,11 +33,11 @@ class MockAppDetailsRepository : AppRepository {
         )
     )
 
-    override fun getAppDetails(appId: String): CardApp? {
+    fun getAppDetails(appId: String): CardApp? {
         return mockApps[appId]
     }
 
-    override fun getAppInfo(): InfoApp {
+    fun getAppInfo(): InfoApp {
         return InfoApp(
             version = "2.3.1",
             size = "45 MB",
@@ -46,7 +46,7 @@ class MockAppDetailsRepository : AppRepository {
         )
     }
 
-    override fun getWhatNew(): WhatNewItem =
+    fun getWhatNew(): WhatNewItem =
             WhatNewItem(version = "2.3.1", changes = listOf(
                 "Исправлены ошибки",
                 "Улучшена производительность",
