@@ -3,14 +3,12 @@ package com.example.vkapplication.mock
 import com.example.vkapplication.domain.CardApp
 import com.example.vkapplication.R
 import com.example.vkapplication.domain.Category
-import com.example.vkapplication.repository.CardsRepository
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
+import com.example.vkapplication.domain.repository.CardsRepository
 
 
-class MockCardsRepository: CardsRepository {
+class MockCardsRepository {
 
-    override fun getAllCards(): List<CardApp> =
+    fun getAllCards(): List<CardApp> =
             listOf(
                 CardApp(
                     id = "fa2e31b8-1234-4cf7-9914-108a170a1b01",

@@ -2,14 +2,8 @@ package com.example.vkapplication.presentation.listApps
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.vkapplication.R
-import com.example.vkapplication.domain.CardApp
-import com.example.vkapplication.domain.Category
-import com.example.vkapplication.presentation.appDetails.AppDetailsState
 import com.example.vkapplication.presentation.common.Event
-import com.example.vkapplication.repository.AppRepository
-import com.example.vkapplication.repository.CardsRepository
-import com.example.vkapplication.repository.impl.CardsRepositoryImpl
+import com.example.vkapplication.domain.repository.CardsRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,9 +25,7 @@ class ListAppsViewModel(
     }
     fun loadApps() {
         viewModelScope.launch {
-
             _state.value = ListAppsState.Loading
-
             val app = repository.getAllCards()
             _state.value = ListAppsState.Content(app)
         }
