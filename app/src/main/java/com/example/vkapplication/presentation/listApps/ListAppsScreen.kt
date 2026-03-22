@@ -12,17 +12,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.vkapplication.R
 import com.example.vkapplication.domain.CardApp
 import com.example.vkapplication.domain.Category
 import com.example.vkapplication.presentation.common.AppError
 import com.example.vkapplication.presentation.common.Event
 import com.example.vkapplication.presentation.common.Loading
-import com.example.vkapplication.presentation.listApps.ListAppsState
-import com.example.vkapplication.presentation.listApps.ListAppsViewModel
 import com.example.vkapplication.presentation.listApps.components.ListCardsAppContent
 import com.example.vkapplication.ui.theme.VKApplicationTheme
 import kotlinx.coroutines.launch

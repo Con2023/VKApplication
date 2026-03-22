@@ -11,8 +11,11 @@ import com.example.vkapplication.domain.CardApp
 import com.example.vkapplication.domain.InfoApp
 import com.example.vkapplication.domain.WhatNewItem
 import com.example.vkapplication.domain.repository.AppRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class AppRepositoryImpl : AppRepository {
+@Singleton
+class AppRepositoryImpl @Inject constructor() : AppRepository {
 
     private val appsDto = mapOf(
         "fa2e31b8-1234-4cf7-9914-108a170a1b01" to CardDto(

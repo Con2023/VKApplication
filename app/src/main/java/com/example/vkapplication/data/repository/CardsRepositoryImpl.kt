@@ -5,8 +5,11 @@ import com.example.vkapplication.data.dto.CardDto
 import com.example.vkapplication.data.mapper.toCardAppDomain
 import com.example.vkapplication.domain.CardApp
 import com.example.vkapplication.domain.repository.CardsRepository
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class CardsRepositoryImpl : CardsRepository {
+@Singleton
+class CardsRepositoryImpl @Inject constructor() : CardsRepository {
 
     private val cardsDto = listOf(
         CardDto(
