@@ -1,6 +1,8 @@
 package com.example.vkapplication.presentation.appDetails
 
 import androidx.lifecycle.ViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import androidx.lifecycle.viewModelScope
 import com.example.vkapplication.presentation.common.Event
 import com.example.vkapplication.domain.repository.AppRepository
@@ -10,8 +12,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
-class AppDetailsViewModel(
-    private val repository: AppRepository
+@HiltViewModel
+class AppDetailsViewModel @Inject constructor(
+    private val repository: AppRepository,
 ) : ViewModel() {
     private val _state = MutableStateFlow<AppDetailsState>(AppDetailsState.Loading)
     val state: StateFlow<AppDetailsState> = _state

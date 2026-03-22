@@ -38,6 +38,7 @@ import com.example.vkapplication.ui.theme.VKApplicationTheme
 import kotlinx.coroutines.flow.Flow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.draw.shadow
+import com.example.vkapplication.data.mapper.toStringCategory
 import kotlinx.coroutines.flow.map
 import java.util.UUID
 
@@ -118,7 +119,7 @@ fun CardAppItem(
                 )
                 Spacer(modifier = Modifier.height(5.dp))
                 Text(
-                    text = getCategoryText(appCard.category),
+                    text = appCard.category.toStringCategory(),
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.alpha(0.5f)
                 )
@@ -127,23 +128,6 @@ fun CardAppItem(
 
         }
     }
-}
-
-@Composable
-private fun getCategoryText(category: Category): String = when (category) {
-    Category.APP -> "Приложения"
-    Category.GAME -> "Игры"
-    Category.SOCIAL -> "Социальные сети"
-    Category.EDUCATION -> "Образование"
-    Category.ENTERTAINMENT -> "Развлечения"
-    Category.BUSINESS -> "Бизнес"
-    Category.FINANCE -> "Финансы"
-    Category.TRAVEL -> "Путешествия"
-    Category.MAPS -> "Карты"
-    Category.FOOD -> "Еда"
-    Category.SHOPPING -> "Покупки"
-    Category.TRANSPORT -> "Транспорт"
-    Category.TOOLS -> "Инструменты"
 }
 
 @Preview(showBackground = true, showSystemUi = true)

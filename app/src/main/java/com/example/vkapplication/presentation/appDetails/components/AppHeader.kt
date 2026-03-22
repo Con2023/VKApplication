@@ -30,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.vkapplication.R
+import com.example.vkapplication.data.mapper.toStringCategory
 import com.example.vkapplication.domain.CardApp
 import com.example.vkapplication.domain.Category
 import com.example.vkapplication.ui.theme.VKApplicationTheme
@@ -70,7 +71,7 @@ fun AppHeader(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = getCategoryText(app.category),
+                    text = app.category.toStringCategory(),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -107,23 +108,6 @@ fun AppHeader(
             }
         }
     }
-}
-
-@Composable
-private fun getCategoryText(category: Category): String = when (category) {
-    Category.APP -> "Приложения"
-    Category.GAME -> "Игры"
-    Category.SOCIAL -> "Социальные сети"
-    Category.EDUCATION -> "Образование"
-    Category.ENTERTAINMENT -> "Развлечения"
-    Category.BUSINESS -> "Бизнес"
-    Category.FINANCE -> "Финансы"
-    Category.TRAVEL -> "Путешествия"
-    Category.MAPS -> "Карты"
-    Category.FOOD -> "Еда"
-    Category.SHOPPING -> "Покупки"
-    Category.TRANSPORT -> "Транспорт"
-    Category.TOOLS -> "Инструменты"
 }
 
 @Preview
