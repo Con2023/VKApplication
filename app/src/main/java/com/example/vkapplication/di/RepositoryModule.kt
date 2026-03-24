@@ -1,9 +1,11 @@
 package com.example.vkapplication.di
 
-import com.example.vkapplication.data.repository.AppRepositoryImpl
-import com.example.vkapplication.data.repository.CardsRepositoryImpl
-import com.example.vkapplication.domain.repository.AppRepository
-import com.example.vkapplication.domain.repository.CardsRepository
+import com.example.vkapplication.data.dto.api.impl.CardApiImpl
+import com.example.vkapplication.data.dto.api.impl.CatalogApiImpl
+import com.example.vkapplication.data.repository.CardDetailsRepositoryImpl
+import com.example.vkapplication.data.repository.CatalogRepositoryImpl
+import com.example.vkapplication.domain.repository.CardDetailsRepository
+import com.example.vkapplication.domain.repository.CatalogRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -16,9 +18,9 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideCardsRepository(): CardsRepository = CardsRepositoryImpl()
+    fun provideCardsRepository(catalogApiImpl: CatalogApiImpl): CatalogRepository = CatalogRepositoryImpl(catalogApiImpl)
 
     @Provides
     @Singleton
-    fun provideAppRepository(): AppRepository = AppRepositoryImpl()
+    fun provideCardDetailsRepository(cardApiImpl: CardApiImpl): CardDetailsRepository = CardDetailsRepositoryImpl(cardApiImpl)
 }

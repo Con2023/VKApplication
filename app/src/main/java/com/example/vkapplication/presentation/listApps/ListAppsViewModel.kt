@@ -3,7 +3,7 @@ package com.example.vkapplication.presentation.listApps
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.vkapplication.presentation.common.Event
-import com.example.vkapplication.domain.repository.CardsRepository
+import com.example.vkapplication.domain.repository.CatalogRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +14,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ListAppsViewModel @Inject constructor(
-    private val repository: CardsRepository
+    private val repository: CatalogRepository
 ): ViewModel() {
 
     private val _state = MutableStateFlow<ListAppsState>(ListAppsState.Loading)

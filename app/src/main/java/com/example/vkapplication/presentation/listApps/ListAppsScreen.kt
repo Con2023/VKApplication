@@ -13,9 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.vkapplication.R
 import com.example.vkapplication.domain.CardApp
-import com.example.vkapplication.domain.Category
 import com.example.vkapplication.presentation.common.AppError
 import com.example.vkapplication.presentation.common.Event
 import com.example.vkapplication.presentation.common.Loading
@@ -103,15 +101,15 @@ fun ListAppsScreenPreview() {
                 id = UUID.randomUUID().toString(),
                 name = "СберБанк Онлайн",
                 description = "Больше чем банк",
-                category = Category.BUSINESS,
-                iconUrl = R.drawable.sberbank_logo_2020_cropped
+                category = "Финансы",
+                iconUrl = "R.drawable.sberbank_logo_2020_cropped"
             ),
             CardApp(
                 id = UUID.randomUUID().toString(),
                 name = "RuStore",
                 description = "Магазин приложений",
-                category = Category.BUSINESS,
-                iconUrl = R.drawable.rustore_logo
+                category = "Приложение",
+                iconUrl = "R.drawable.rustore_logo"
             )
         )
 

@@ -8,11 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.vkapplication.R
-import com.example.vkapplication.domain.CardApp
-import com.example.vkapplication.domain.Category
-import com.example.vkapplication.domain.InfoApp
-import com.example.vkapplication.domain.WhatNewItem
+import com.example.vkapplication.domain.CardDetails
 import com.example.vkapplication.presentation.appDetails.AppDetailsState
 import com.example.vkapplication.ui.theme.VKApplicationTheme
 import java.util.UUID
@@ -38,6 +34,14 @@ fun AppDetailsContent(
                 onOpenClick = onOpenClick
             )
         }
+        item {
+            AppInfoSection(
+                developer = app.developer,
+                category = app.category,
+                ageRating = app.ageRating,
+                size = app.size
+            )
+        }
 
         item {
             AppDescription(
@@ -46,23 +50,11 @@ fun AppDetailsContent(
                 collapsed = descriptionCollapsed
             )
         }
-
-        item {
-            InfoApp(
-                version = content.info.version,
-                size = content.info.size,
-                downloads = content.info.downloads,
-                rating = content.info.rating
-            )
-        }
-
-        item {
-                WhatNewItem(
-                    version = content.whatNew.version,
-                    changes = content.whatNew.changes
-                )
+        if (!app.screenshotUrlList.isNullOrEmpty()) {
+            item {
+                ScreenshotsSection(screenshots = app.screenshotUrlList)
             }
-
+        }
         item {
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -74,28 +66,22 @@ fun AppDetailsContent(
 fun AppDetailsContentPreview(){
     VKApplicationTheme() {
         val mockCard =
-            CardApp(
+            CardDetails(
                 id = UUID.randomUUID().toString(),
                 name = "СберБанк Онлайн",
                 description = "Больше чем банк",
-                category = Category.FINANCE,
-                iconUrl = R.drawable.sberbank_logo_2020_cropped
-            )
-        val mockInfoApp = InfoApp(
-            version = "2.3.1",
-            size = "45 MB",
-            downloads = "1M+",
-            rating = "4.5"
+                category = "Финансы",
+                iconUrl = "R.drawable.sberbank_logo_2020_cropped",
+                developer = "Имя разработчика",
+                ageRating = 12,
+                size = 12.3,
+                screenshotUrlList = listOf(
+                    "https://fastly.picsum.photos/id/238/200/200.jpg?hmac=O4Jc6lqHVfaKVzLf8bWssNTbWzQoaRUC0TDXod9xDdM",
+                    "https://fastly.picsum.photos/id/239/200/200.jpg?hmac=8JqlXUpZ9Xy0H6tMK8sCPQAYU9vUn9Qa8Kg-U9h3sCY"
                 )
-
-        val mockWhatNew = WhatNewItem(
-            version = "2.3.0", changes = listOf(
-                "Новый дизайн",
-                "Улучшена безопасность"
             )
-        )
         AppDetailsContent(
-            content = AppDetailsState.Content(mockCard, mockInfoApp, mockWhatNew, true),
+            content = AppDetailsState.Content(mockCard,  true),
             onReadMoreClick = {},
             onOpenClick = {},
             onInstallClick = {}
