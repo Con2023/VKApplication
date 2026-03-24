@@ -23,22 +23,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.vkapplication.R
-import com.example.vkapplication.data.mapper.toStringCategory
-import com.example.vkapplication.domain.CardApp
-import com.example.vkapplication.domain.Category
+import com.example.vkapplication.domain.CardDetails
 import com.example.vkapplication.ui.theme.VKApplicationTheme
 import java.util.UUID
 
 @Composable
 fun AppHeader(
-    app: CardApp,
+    app: CardDetails,
     onInstallClick: () -> Unit,
     onOpenClick: () -> Unit
 ) {
@@ -71,7 +68,7 @@ fun AppHeader(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = app.category.toStringCategory(),
+                    text = app.category,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -115,12 +112,16 @@ fun AppHeader(
 fun AppHeaderPreview(){
     VKApplicationTheme() {
         AppHeader(
-            app = CardApp(
+            app = CardDetails(
                 id = UUID.randomUUID().toString(),
                 name = "СберБанк Онлайн",
                 description = "Больше чем банк",
-                category = Category.FINANCE,
-                iconUrl = R.drawable.sberbank_logo_2020_cropped
+                category = "Финансы",
+                iconUrl = "R.drawable.sberbank_logo_2020_cropped",
+                developer = "Имя разработчика",
+                ageRating = 12,
+                size = 12.3,
+                screenshotUrlList = emptyList()
             ),
             onInstallClick = {},
             onOpenClick = {}

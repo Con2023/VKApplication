@@ -5,7 +5,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import androidx.lifecycle.viewModelScope
 import com.example.vkapplication.presentation.common.Event
-import com.example.vkapplication.domain.repository.AppRepository
+import com.example.vkapplication.domain.repository.CardDetailsRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class AppDetailsViewModel @Inject constructor(
-    private val repository: AppRepository,
+    private val repository: CardDetailsRepository,
 ) : ViewModel() {
     private val _state = MutableStateFlow<AppDetailsState>(AppDetailsState.Loading)
     val state: StateFlow<AppDetailsState> = _state
@@ -34,14 +34,9 @@ class AppDetailsViewModel @Inject constructor(
 
             runCatching {
                 val app = repository.getAppDetails(appId)
-                val info = repository.getAppInfo()
-                val whatNew = repository.getWhatNew()
-
                 if (app != null) {
                     AppDetailsState.Content(
                         app = app,
-                        info = info,
-                        whatNew = whatNew,
                         descriptionCollapsed = true
                     )
                 } else {

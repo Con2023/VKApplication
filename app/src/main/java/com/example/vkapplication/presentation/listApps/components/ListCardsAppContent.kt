@@ -1,21 +1,10 @@
 package com.example.vkapplication.presentation.listApps.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -26,13 +15,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.vkapplication.R
 import com.example.vkapplication.domain.CardApp
-import com.example.vkapplication.domain.Category
 import com.example.vkapplication.presentation.listApps.ListAppsState
 import com.example.vkapplication.ui.theme.VKApplicationTheme
 import java.util.UUID
-import kotlin.collections.listOf
 
 @Composable
 fun ListCardsAppContent(
@@ -88,15 +74,15 @@ fun ListCardsAppFormContentPreview(){
                 id = UUID.randomUUID().toString(),
                 name = "СберБанк Онлайн",
                 description = "Больше чем банк",
-                category = Category.FINANCE,
-                iconUrl = R.drawable.sberbank_logo_2020_cropped
+                category = "Финансы",
+                iconUrl = "R.drawable.sberbank_logo_2020_cropped"
             ),
             CardApp(
                 id = UUID.randomUUID().toString(),
                 name = "RuStore",
                 description = "Магазин приложений",
-                category = Category.BUSINESS,
-                iconUrl = R.drawable.rustore_logo
+                category = "Финансы",
+                iconUrl = "R.drawable.rustore_logo"
             ))
         ListCardsAppContent(
             content = ListAppsState.Content(mockCards),

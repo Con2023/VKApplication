@@ -1,22 +1,20 @@
 package com.example.vkapplication.presentation.listApps.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import coil3.compose.AsyncImage
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,21 +23,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.vkapplication.R
+import coil3.compose.AsyncImage
 import com.example.vkapplication.domain.CardApp
-import com.example.vkapplication.domain.Category
 import com.example.vkapplication.ui.theme.VKApplicationTheme
-import kotlinx.coroutines.flow.Flow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.ui.draw.shadow
-import com.example.vkapplication.data.mapper.toStringCategory
-import kotlinx.coroutines.flow.map
 import java.util.UUID
 
 @Composable
@@ -119,7 +110,7 @@ fun CardAppItem(
                 )
                 Spacer(modifier = Modifier.height(5.dp))
                 Text(
-                    text = appCard.category.toStringCategory(),
+                    text = appCard.category,
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.alpha(0.5f)
                 )
@@ -139,15 +130,15 @@ fun CardAppFormPreview() {
                 id = UUID.randomUUID().toString(),
                 name = "СберБанк Онлайн",
                 description = "Больше чем банк",
-                category = Category.FINANCE,
-                iconUrl = R.drawable.sberbank_logo_2020_cropped
+                category = "Финансы",
+                iconUrl = "R.drawable.sberbank_logo_2020_cropped"
             ),
             CardApp(
                 id = UUID.randomUUID().toString(),
                 name = "RuStore",
                 description = "Магазин приложений",
-                category = Category.BUSINESS,
-                iconUrl = R.drawable.rustore_logo
+                category = "Бузинес",
+                iconUrl = "R.drawable.rustore_logo"
             )
         )
 
@@ -169,8 +160,8 @@ fun CardAppItemPreview() {
                 id = "1",
                 name = "СберБанк Онлайн",
                 description = "Больше чем банк",
-                category = Category.FINANCE,
-                iconUrl = R.drawable.sberbank_logo_2020_cropped
+                category = "Финансы",
+                iconUrl = "R.drawable.sberbank_logo_2020_cropped"
             ),
             onAppClick = {}
         )

@@ -2,6 +2,6 @@ package com.example.vkapplication.domain.repository
 
 import com.example.vkapplication.domain.CardApp
 
-interface CardsRepository {
+interface CatalogRepository {
     suspend fun  getAllCards() : List<CardApp>
 }
