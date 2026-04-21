@@ -16,75 +16,70 @@ import kotlinx.coroutines.launch
 class AppDetailsViewModel @Inject constructor(
     private val repository: CardDetailsRepository,
 ) : ViewModel() {
+
     private val _state = MutableStateFlow<AppDetailsState>(AppDetailsState.Loading)
     val state: StateFlow<AppDetailsState> = _state
 
     private val _events = Channel<Event>()
     val events = _events.receiveAsFlow()
-    private var currentAppId: String? = null
 
-    fun loadAppDetails(appId: String) {
-        if (currentAppId == appId && _state.value !is AppDetailsState.Loading) {
-            return
+    private val appId: String = checkNotNull(savedStateHandle["appId"]) {
+        "App ID is required"
+    }
+    private suspend fun loadAppDetails() {
+        _state.value = AppDetailsState.Loading
+        try {
+            val app = repository.getAppDetails(appId)
+            if (app != null) {
+                _state.value = AppDetailsState.Content(
+                    app = app,
+                    descriptionCollapsed = true
+                )
+            } else {
+                throw IllegalStateException("Приложение не найдено")
+            }
+        } catch (e: Exception) {
+            _state.value = AppDetailsState.Error
+            _events.send(Event.ShowError(e.message))
         }
+    }
 
-        currentAppId = appId
+    init {
         viewModelScope.launch {
-            _state.value = AppDetailsState.Loading
-
-            runCatching {
-                val app = repository.getAppDetails(appId)
-                if (app != null) {
-                    AppDetailsState.Content(
-                        app = app,
-                        descriptionCollapsed = true
-                    )
-                } else {
-                    throw IllegalStateException("Приложение не найдено")
-                }
-            }
-                .fold(
-                    onSuccess = { contentState ->
-                        _state.value = contentState
-                    },
-                    onFailure = { exception ->
-                        val errorMessage = exception.message
-                        _state.value = AppDetailsState.Error
-                        _events.send(Event.ShowError(errorMessage))
-                    }
-                )
-
+            loadAppDetails()
         }
     }
 
-        fun onDescriptionToggle() {
-            val currentState = _state.value
-            if (currentState is AppDetailsState.Content) {
-                _state.value = currentState.copy(
-                    descriptionCollapsed = !currentState.descriptionCollapsed
-                )
-            }
-        }
-
-        fun onInstallClick() {
-            viewModelScope.launch {
-                _events.send(Event.UnderDevelopment)
-            }
-        }
-
-        fun onOpenClick() {
-            viewModelScope.launch {
-                _events.send(Event.UnderDevelopment)
-            }
-        }
-
-        fun onBackClick() {
-            viewModelScope.launch {
-                _events.send(Event.NavigateBack)
-            }
-        }
-
-        fun refresh() {
-            currentAppId?.let { loadAppDetails(it) }
+    fun onDescriptionToggle() {
+        val currentState = _state.value
+        if (currentState is AppDetailsState.Content) {
+            _state.value = currentState.copy(
+                descriptionCollapsed = !currentState.descriptionCollapsed
+            )
         }
     }
+
+    fun onInstallClick() {
+        viewModelScope.launch {
+            _events.send(Event.UnderDevelopment)
+        }
+    }
+
+    fun onOpenClick() {
+        viewModelScope.launch {
+            _events.send(Event.UnderDevelopment)
+        }
+    }
+
+    fun onBackClick() {
+        viewModelScope.launch {
+            _events.send(Event.NavigateBack)
+        }
+    }
+
+    fun refresh() {
+        viewModelScope.launch {
+            loadAppDetails()
+        }
+    }
+}

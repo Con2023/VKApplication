@@ -1,9 +1,9 @@
 package com.example.vkapplication.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -52,6 +52,32 @@ fun VKApplicationTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        content = content
+    )
+}
+
+// Theme.kt
+@Composable
+fun HealthAppTheme(
+    content: @Composable () -> Unit
+) {
+    val colors = if (false) {
+        lightColorScheme(
+            primary = Color(0xFF7BAA8B),
+            background = Color(0xFFF4F1EA),
+            onBackground = Color(0xFF2F2F2F)
+        )
+    } else {
+        darkColorScheme(
+            primary = Color(0xFF00FF88),
+            background = Color(0xFF0B0F14),
+            onBackground = Color.White
+        )
+    }
+
+    MaterialTheme(
+        colorScheme = colors,
+        typography = Typography(),
         content = content
     )
 }

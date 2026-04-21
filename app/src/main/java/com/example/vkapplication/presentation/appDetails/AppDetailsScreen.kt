@@ -38,9 +38,6 @@ fun AppDetailsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    LaunchedEffect(appId) {
-        viewModel.loadAppDetails(appId)
-    }
 
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->

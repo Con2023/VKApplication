@@ -39,6 +39,7 @@ android {
         compose = true
     }
 
+
     packaging {
         resources {
             excludes += "META-INF/DEPENDENCIES"
@@ -95,6 +96,7 @@ dependencies {
     implementation(libs.hilt.android)
     implementation(libs.firebase.appdistribution.gradle)
     implementation(libs.firebase.encoders.json)
+    implementation(libs.androidx.room.compiler)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
 
