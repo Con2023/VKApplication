@@ -8,7 +8,7 @@ import com.example.vkapplication.data.database.entity.CardDetailsEntity
 
 @Database(
     entities = [CardDetailsEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

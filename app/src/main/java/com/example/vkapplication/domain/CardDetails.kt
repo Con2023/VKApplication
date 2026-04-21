@@ -1,6 +1,6 @@
 package com.example.vkapplication.domain
 
-data class CardDetails (
+data class CardDetails(
     val id: String,
     val name: String,
     val developer: String,
@@ -10,4 +10,5 @@ data class CardDetails (
     val iconUrl: String,
     val screenshotUrlList: List<String>?,
     val description: String,
+    val isInWishlist: Boolean = false
 )

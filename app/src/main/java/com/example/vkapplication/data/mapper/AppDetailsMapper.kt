@@ -20,7 +20,8 @@ class AppDetailsMapper @Inject constructor() {
             size = entity.size,
             iconUrl = entity.iconUrl,
             screenshotUrlList = entity.screenshots?.let { Json.decodeFromString(it) },
-            description = entity.description
+            description = entity.description,
+            isInWishlist = entity.isInWishlist
         )
     }
 }

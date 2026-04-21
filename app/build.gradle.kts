@@ -97,6 +97,8 @@ dependencies {
     implementation(libs.firebase.appdistribution.gradle)
     implementation(libs.firebase.encoders.json)
     implementation(libs.androidx.room.compiler)
+    implementation(libs.androidx.room.common.jvm)
+    implementation(libs.androidx.constraintlayout.core)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
 

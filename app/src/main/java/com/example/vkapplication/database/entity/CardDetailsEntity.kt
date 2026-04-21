@@ -15,5 +15,6 @@ data class CardDetailsEntity(
     val size: Double,
     val iconUrl: String,
     val screenshots: String?,
-    val description: String
+    val description: String,
+    val isInWishlist: Boolean = false
 )

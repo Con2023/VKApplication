@@ -10,7 +10,9 @@ import com.example.vkapplication.database.entity.CardDetailsEntity
 import com.example.vkapplication.domain.CardDetails
 import com.example.vkapplication.domain.repository.CardDetailsRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -22,6 +24,17 @@ class CardDetailsRepositoryImpl @Inject constructor(
     private val appDetailsMapper: AppDetailsMapper,
     private val entityMapper: CardDetailsEntityMapper
 ) : CardDetailsRepository {
+
+    override fun observeAppDetails(id: String): Flow<CardDetails> {
+        return dao.getAppDetails(id)
+            .map { entity ->
+                if (entity == null) {
+                    throw IllegalStateException("No data in DB for id $id")
+                } else {
+                    appDetailsMapper.toDomain(entity)
+                }
+            }
+    }
 
     override suspend fun getAppDetails(appId: String): CardDetails? {
         return withContext(Dispatchers.IO) {
@@ -42,6 +55,15 @@ class CardDetailsRepositoryImpl @Inject constructor(
             } catch (e: Exception) {
                 Log.e("CardDetailsRepository", "Error: ${e.message}", e)
                 return@withContext null
+            }
+        }
+
+    }
+    override suspend fun toggleWishlist(id: String) {
+        withContext(Dispatchers.IO) {
+            val entity = dao.getAppDetails(id).first()
+            entity?.let {
+                dao.updateWishlistStatus(id, !it.isInWishlist)
             }
         }
     }

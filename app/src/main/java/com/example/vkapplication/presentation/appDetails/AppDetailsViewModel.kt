@@ -17,39 +17,67 @@ class AppDetailsViewModel @Inject constructor(
     private val repository: CardDetailsRepository,
 ) : ViewModel() {
 
+    private val appId: String = checkNotNull(savedStateHandle["appId"])
+
     private val _state = MutableStateFlow<AppDetailsState>(AppDetailsState.Loading)
     val state: StateFlow<AppDetailsState> = _state
 
     private val _events = Channel<Event>()
     val events = _events.receiveAsFlow()
 
-    private val appId: String = checkNotNull(savedStateHandle["appId"]) {
-        "App ID is required"
-    }
-    private suspend fun loadAppDetails() {
-        _state.value = AppDetailsState.Loading
-        try {
-            val app = repository.getAppDetails(appId)
-            if (app != null) {
-                _state.value = AppDetailsState.Content(
-                    app = app,
-                    descriptionCollapsed = true
-                )
-            } else {
-                throw IllegalStateException("Приложение не найдено")
-            }
-        } catch (e: Exception) {
-            _state.value = AppDetailsState.Error
-            _events.send(Event.ShowError(e.message))
-        }
-    }
-
     init {
+        // Загружаем данные один раз (чтобы заполнить БД)
+        loadOnce()
+        // Подписываемся на обновления из БД (включая изменения wishlist)
+        observeAppDetails()
+    }
+
+    // Одноразовая загрузка из сети/БД
+    private fun loadOnce() {
         viewModelScope.launch {
-            loadAppDetails()
+            try {
+                val app = repository.getAppDetails(appId)
+                if (app == null) {
+                    _state.value = AppDetailsState.Error
+                    _events.send(Event.ShowError("Приложение не найдено"))
+                }
+                // Стейт обновится из observeAppDetails, здесь не трогаем
+            } catch (e: Exception) {
+                _state.value = AppDetailsState.Error
+                _events.send(Event.ShowError(e.message))
+            }
         }
     }
 
+    // Подписка на изменения в БД (включая isInWishlist)
+    private fun observeAppDetails() {
+        viewModelScope.launch {
+            repository.observeAppDetails(appId)
+                .catch { e ->
+                    _state.value = AppDetailsState.Error
+                    _events.send(Event.ShowError(e.message))
+                }
+                .collect { appDetails ->
+                    val currentState = _state.value
+                    val descriptionCollapsed = if (currentState is AppDetailsState.Content) {
+                        currentState.descriptionCollapsed
+                    } else {
+                        true
+                    }
+                    _state.value = AppDetailsState.Content(
+                        app = appDetails,
+                        descriptionCollapsed = descriptionCollapsed
+                    )
+                }
+        }
+    }
+
+    // Вызывается при клике на иконку wishlist
+    fun toggleWishlist() {
+        viewModelScope.launch {
+            repository.toggleWishlist(appId)
+        }
+    }
     fun onDescriptionToggle() {
         val currentState = _state.value
         if (currentState is AppDetailsState.Content) {

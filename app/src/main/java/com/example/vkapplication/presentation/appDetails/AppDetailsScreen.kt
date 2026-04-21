@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -38,7 +40,6 @@ fun AppDetailsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
@@ -62,7 +63,6 @@ fun AppDetailsScreen(
     }
 
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {
@@ -72,16 +72,38 @@ fun AppDetailsScreen(
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = { viewModel.onBackClick() }) {
+                    IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back)
                         )
                     }
+                },
+                actions = {
+                    // Кнопка Wishlist
+                    when (val currentState = state) {
+                        is AppDetailsState.Content -> {
+                            IconButton(onClick = { viewModel.toggleWishlist() }) {
+                                Icon(
+                                    imageVector = if (currentState.app.isInWishlist) {
+                                        Icons.Filled.Favorite
+                                    } else {
+                                        Icons.Outlined.Favorite
+                                    },
+                                    contentDescription = if (currentState.app.isInWishlist) {
+                                        "Удалить из избранного"
+                                    } else {
+                                        "Добавить в избранное"
+                                    }
+                                )
+                            }
+                        }
+                        else -> {}
+                    }
                 }
             )
         }
-    ) { paddingValues ->
+    ){ paddingValues ->
         when (val currentState = state) {
             is AppDetailsState.Loading -> {
                 Loading(

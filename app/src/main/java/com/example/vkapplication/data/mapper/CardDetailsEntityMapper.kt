@@ -20,7 +20,8 @@ class CardDetailsEntityMapper @Inject constructor() {
             size = dto.size,
             iconUrl = dto.icon,
             screenshots = dto.screenshots?.let { Json.encodeToString(it) },
-            description = dto.description
+            description = dto.description,
+            isInWishlist = false
         )
     }
 }

@@ -24,5 +24,6 @@ fun CardDetailsDto.toCardDetailsDomain(): CardDetails =
         developer = developer,
         ageRating = ageRating,
         size = size,
-        screenshotUrlList = screenshots
+        screenshotUrlList = screenshots,
+        isInWishlist = false
     )
